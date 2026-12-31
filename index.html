@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Our Moments - A Little Place To Keep Our Memories</title>
+ <link rel="icon" type="image/png" href="assets/img/LOGO.png">
+  <link rel="apple-touch-icon" href="assets/img/LOGO.png">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    .after-vibes-hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.after-vibes-hidden.is-open {
+  display: block;
+}
+
+.after-vibes-hidden.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    :root {
+      --loka-purple: #431C76;
+      --loka-pink: #FF65D2;
+      --loka-sky: #BBE2FF;
+      --loka-bg: #FAFAFC;
+      --loka-grid-line: rgba(67, 28, 118, 0.07);
+      --loka-text-dark: #2A2533;
+      --loka-text-muted: #9894A1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--loka-bg);
+      color: var(--loka-text-dark);
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* =========================================
+       SCROLL REVEAL ANIMATION
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal[data-reveal="left"] {
+      transform: translateX(-32px);
+    }
+
+    .reveal[data-reveal="right"] {
+      transform: translateX(32px);
+    }
+
+    .reveal[data-reveal="zoom"] {
+      transform: scale(0.94) translateY(18px);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal-photo {
+      opacity: 0;
+      transform: scale(0.95) rotate(-5deg);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-photo.tilt-right {
+      transform: scale(0.95) rotate(5deg);
+    }
+
+    .reveal-photo.is-visible {
+      opacity: 1;
+      transform: rotate(-3deg);
+    }
+
+    .reveal-photo.tilt-right.is-visible {
+      transform: rotate(2.5deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-photo {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =========================================
+       1. TOP MARQUEE BAR (ANTI-PAUSE & TANPA CELAH)
+       ========================================= */
+    .top-marquee {
+      width: 100%;
+      background-color: var(--loka-sky);
+      border-bottom: 1.5px solid rgba(67, 28, 118, 0.15);
+      color: var(--loka-purple);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 50s linear infinite;
+    }
+
+    .marquee-unit,
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marquee-group span {
+      margin-right: 22px;
+    }
+
+    .marquee-group .plus {
+      color: var(--loka-pink);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* =========================================
+       GRID VERTICAL LINES BACKGROUND
+       ========================================= */
+    .page-grid-wrapper {
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .bg-grid-lines {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+      z-index: 0;
+      padding: 0 3rem;
+    }
+
+    .bg-grid-lines .grid-col {
+      border-left: 1px solid var(--loka-grid-line);
+    }
+
+    .bg-grid-lines .grid-col:last-child {
+      border-right: 1px solid var(--loka-grid-line);
+    }
+
+    /* =========================================
+       2. HEADER / NAVBAR
+       ========================================= */
+    .loka-header {
+      position: relative;
+      z-index: 10;
+      padding-top: 8px;
+    }
+
+    .btn-menu-pill {
+      background: #FFFFFF;
+      border: 1px solid #E5E3EC;
+      color: var(--loka-purple);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .btn-menu-pill:hover {
+      border-color: var(--loka-purple);
+      background: #F7F4FC;
+    }
+
+    .header-meta {
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .header-meta .meta-arrow {
+      color: var(--loka-pink);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .header-meta strong {
+      display: block;
+      color: var(--loka-purple);
+      font-weight: 700;
+    }
+
+    .header-meta span {
+      color: var(--loka-text-muted);
+      font-weight: 500;
+    }
+
+    .btn-ticket-pill {
+      background-color: var(--loka-purple);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-ticket-pill:hover {
+      background-color: #32125B;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       3. HERO SECTION & BRUSH STROKE TITLE
+       ========================================= */
+    .loka-hero {
+      position: relative;
+      padding-top: 2.5rem;
+      z-index: 2;
+    }
+
+    .hero-main-title {
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      line-height: 0.92;
+      margin: 0 auto 14px auto;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .word-loka {
+      font-size: clamp(3.5rem, 8.5vw, 6.2rem);
+      color: var(--loka-purple);
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .word-foodfest-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 4px 28px;
+      margin-top: 2px;
+    }
+
+    .pink-brush-bg {
+      position: absolute;
+      inset: 4px -6px 2px -6px;
+      background-color: var(--loka-pink);
+      transform: rotate(-1.5deg);
+      border-radius: 14px 26px 12px 22px / 22px 12px 26px 14px;
+      z-index: -1;
+      box-shadow:
+        -10px 3px 0 -2px var(--loka-pink),
+        10px -2px 0 -3px var(--loka-pink);
+    }
+
+    .word-foodfest {
+      font-size: clamp(3.3rem, 8.2vw, 6rem);
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      display: block;
+      text-shadow: 0 2px 12px rgba(67, 28, 118, 0.12);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6B6578;
+      margin: 0 auto 24px auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-banner-box {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-top-fade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 95px;
+      background: linear-gradient(to bottom, var(--loka-bg) 15%, rgba(250, 250, 252, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-bottom-torn {
+      position: absolute;
+      bottom: -18px;
+      left: -5%;
+      right: -5%;
+      height: 58px;
+      background: var(--loka-bg);
+      filter: blur(5px);
+      border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+      box-shadow:
+        0 -12px 18px 8px var(--loka-bg),
+        -120px -16px 14px 6px var(--loka-bg),
+        140px -14px 16px 6px var(--loka-bg);
+      pointer-events: none;
+    }
+
+    /* =========================================
+       4. FLOATING PILL BADGES
+       ========================================= */
+    .badges-strip {
+      position: relative;
+      z-index: 6;
+      margin-top: -12px;
+      margin-bottom: 4rem;
+    }
+
+    .tilt-badge {
+      background: #FFFFFF;
+      border: 1px solid #E2DFEC;
+      border-radius: 50px;
+      padding: 7px 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--loka-purple);
+      box-shadow: 0 4px 14px rgba(67, 28, 118, 0.05);
+      display: inline-block;
+      transition: transform 0.25s ease, opacity 0.6s ease;
+    }
+
+    .tilt-badge em {
+      font-family: 'Caveat', cursive;
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-left: 2px;
+    }
+
+    .badge-1 { transform: rotate(-14deg) translateY(4px); }
+    .badge-1 em { color: var(--loka-pink); }
+
+    .badge-2 { transform: rotate(2deg) translateY(14px); }
+    .badge-2 em { color: #B5A8C9; }
+
+    .badge-3 { transform: rotate(15deg) translateY(2px); }
+    .badge-3 em { color: #68C3A3; }
+
+    .badge-4 { transform: rotate(-3deg) translateY(10px); }
+    .badge-4 em { color: #C5D86D; }
+
+    .tilt-badge.reveal.is-visible.badge-1 { transform: rotate(-14deg) translateY(4px); }
+    .tilt-badge.reveal.is-visible.badge-2 { transform: rotate(2deg) translateY(14px); }
+    .tilt-badge.reveal.is-visible.badge-3 { transform: rotate(15deg) translateY(2px); }
+    .tilt-badge.reveal.is-visible.badge-4 { transform: rotate(-3deg) translateY(10px); }
+
+    .tilt-badge:hover {
+      transform: rotate(0deg) translateY(-2px) scale(1.05);
+    }
+
+    /* =========================================
+       5. ABOUT SECTION (SINCE -> 9 MARCH 2026)
+       ========================================= */
+    .loka-about {
+      position: relative;
+      z-index: 4;
+      padding: 2rem 0 4rem 0;
+      scroll-margin-top: 60px;
+    }
+
+    .since-block {
+      padding-left: 1rem;
+    }
+
+    .since-text {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      color: var(--loka-purple);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .year-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      padding-left: 2.2rem;
+    }
+
+    .since-arrow {
+      font-size: 2.2rem;
+      color: #8A75AA;
+      line-height: 1;
+    }
+
+    .year-text {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      color: var(--loka-pink);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .about-quote {
+      font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+      line-height: 1.65;
+      font-weight: 600;
+      text-indent: 5.5rem;
+      margin: 0;
+    }
+
+    .quote-dark { color: #2B2635; }
+    .quote-muted { color: #9D99A8; }
+
+    .btn-tenant-pill {
+      background: #FFFFFF;
+      border: 1px solid #E2DFEC;
+      border-radius: 50px;
+      padding: 9px 26px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--loka-purple);
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .btn-tenant-pill em {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--loka-pink);
+      font-weight: 600;
+    }
+
+    .btn-tenant-pill:hover {
+      border-color: var(--loka-pink);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       6. THE HEADLINER SLIDER SECTION
+       ========================================= */
+    .loka-headliner {
+      position: relative;
+      z-index: 4;
+      padding: 4rem 0 4.5rem 0;
+      background: linear-gradient(180deg, rgba(250, 250, 252, 0) 0%, #EAF3FF 55%, #D3E6FF 100%);
+      scroll-margin-top: 60px;
+    }
+
+    .headliner-title {
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      line-height: 0.94;
+      margin: 0;
+    }
+
+    .headliner-title .top-word {
+      display: block;
+      font-size: clamp(2.8rem, 5.2vw, 4.2rem);
+      color: var(--loka-purple);
+      letter-spacing: -0.02em;
+    }
+
+    .headliner-title .bottom-word {
+      display: block;
+      font-size: clamp(2.8rem, 5.2vw, 4.2rem);
+      color: var(--loka-pink);
+      letter-spacing: -0.02em;
+    }
+
+    .headliner-desc {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #464054;
+      max-width: 340px;
+      margin-left: auto;
+    }
+
+    .headliner-slider-wrap {
+      position: relative;
+    }
+
+    .headliner-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 6px 26px 6px;
+      scrollbar-width: none;
+    }
+
+    .headliner-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .headliner-slide {
+      flex: 0 0 calc(50% - 12px);
+      scroll-snap-align: start;
+    }
+
+    .headliner-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: 0 14px 35px rgba(67, 28, 118, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      height: 100%;
+      transition: transform 0.25s ease, opacity 0.7s ease;
+    }
+
+    .headliner-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid #E2DFEC;
+      background: #FFFFFF;
+      color: var(--loka-purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 10px 24px rgba(67, 28, 118, 0.14);
+      cursor: pointer;
+      z-index: 12;
+      transition: all 0.2s ease;
+    }
+
+    .slider-arrow:hover {
+      background: var(--loka-purple);
+      border-color: var(--loka-purple);
+      color: #FFFFFF;
+    }
+
+    .slider-arrow.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slider-prev { left: -22px; }
+    .slider-next { right: -22px; }
+
+    .card-photo-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 195px;
+      height: 195px;
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      transform: rotate(-3deg);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+      display: block;
+    }
+
+    .card-photo.tilt-right {
+      transform: rotate(2.5deg);
+    }
+
+    .paperclip-svg {
+      position: absolute;
+      top: -16px;
+      left: 52%;
+      transform: translateX(-50%) rotate(-12deg);
+      width: 34px;
+      height: 34px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .doodle-spark,
+    .doodle-heart {
+      position: absolute;
+      right: -22px;
+      width: 24px;
+      height: 24px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .doodle-spark { top: 12px; }
+    .doodle-heart { top: 52%; }
+
+    .curved-pink-arrow {
+      position: absolute;
+      bottom: -14px;
+      right: -34px;
+      width: 58px;
+      height: 44px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .card-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 185px;
+      padding-top: 8px;
+    }
+
+    .lined-heading {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      line-height: 2.3rem;
+      text-transform: uppercase;
+      margin: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(2.3rem - 1.5px),
+        #ECE9F2 calc(2.3rem - 1.5px),
+        #ECE9F2 2.3rem
+      );
+      padding-bottom: 4px;
+    }
+
+    .lined-heading .text-purple { color: var(--loka-purple); display: block; }
+    .lined-heading .text-pink { color: var(--loka-pink); display: block; }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-left: 34px;
+      margin-top: 14px;
+    }
+
+    .card-date-row {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #5C556B;
+      text-transform: uppercase;
+    }
+
+    .btn-see-more {
+      background-color: #F7F2FF;
+      border: 1.5px solid var(--loka-purple);
+      color: var(--loka-purple);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-see-more:hover {
+      background-color: var(--loka-pink);
+      border-color: var(--loka-pink);
+      color: #FFFFFF;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: rgba(67, 28, 118, 0.22);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slider-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--loka-pink);
+    }
+
+    .btn-schedule-pill {
+      background-color: var(--loka-purple);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 8px 20px rgba(67, 28, 118, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-schedule-pill:hover {
+      background-color: #32125B;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       6B. RIBBON MARQUEE MIRING (SETELAH FULL SCHEDULE)
+       ========================================= */
+    .ribbon-marquee {
+      position: relative;
+      z-index: 6;
+      width: 108%;
+      left: -4%;
+      background-color: var(--loka-purple);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 11px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transform: rotate(-1.6deg);
+      margin-top: -12px;
+      box-shadow: 0 8px 22px rgba(67, 28, 118, 0.16);
+    }
+
+    .ribbon-marquee .marquee-track {
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    .ribbon-marquee .marquee-group .plus {
+      color: var(--loka-pink);
+    }
+
+    /* =========================================
+       6C. JOIN THE VIBES & SCRAPBOOK COLLAGE (DYNAMIC SWAP)
+       ========================================= */
+    .loka-vibes {
+  position: relative;
+  z-index: 4;
+  padding: 4.5rem 0 5.5rem 0;
+  scroll-margin-top: 60px;
+}
+
+.vibes-title {
+  font-family: 'Archivo Black', sans-serif;
+  text-transform: uppercase;
+  line-height: 0.94;
+  margin: 0 auto 3.2rem auto;
+  text-align: center;
+}
+
+.vibes-title .vibes-top {
+  display: block;
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+  color: var(--loka-purple);
+  letter-spacing: -0.02em;
+}
+
+.vibes-title .vibes-bottom {
+  display: block;
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+  color: var(--loka-pink);
+  letter-spacing: -0.02em;
+}
+
+.vibes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  align-items: stretch;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.vibes-col {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  height: 100%;
+}
+
+.vibe-photo-card {
+  position: relative;
+  background: #FFFFFF;
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(67, 28, 118, 0.09);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vibe-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(67, 28, 118, 0.14);
+}
+
+.vibe-photo-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #EFEBF5;
+}
+
+.vibe-photo-card.ratio-wide .vibe-photo-stage { aspect-ratio: 16 / 10; min-height: 185px; }
+.vibe-photo-card.ratio-tall .vibe-photo-stage { aspect-ratio: 4 / 5;  min-height: 240px; }
+.vibe-photo-card.ratio-mid  .vibe-photo-stage { aspect-ratio: 4 / 3;  min-height: 175px; }
+
+.vibe-photo-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.vibe-photo-stage img.vibe-img-front {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.vibe-photo-stage img.vibe-img-back {
+  opacity: 0;
+  transform: scale(1.04);
+  z-index: 1;
+}
+
+.vibe-photo-stage.is-swapping img.vibe-img-front {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.vibe-photo-stage.is-swapping img.vibe-img-back {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Samakan tinggi ujung bawah 3 kolom di desktop */
+@media (min-width: 992px) {
+  .vibes-col:nth-child(1) .vibe-photo-card:nth-child(1) .vibe-photo-stage {
+    height: 210px;
+    aspect-ratio: auto;
+  }
+  .vibes-col:nth-child(1) .vibe-photo-card:nth-child(2) {
+    flex: 1 1 auto;
+  }
+  .vibes-col:nth-child(1) .vibe-photo-card:nth-child(2) .vibe-photo-stage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 220px;
+    aspect-ratio: auto;
+  }
+
+  .vibes-col:nth-child(2) .vibe-photo-card:nth-child(1) .vibe-photo-stage {
+    height: 310px;
+    aspect-ratio: auto;
+  }
+  .vibes-col:nth-child(2) .vibe-photo-card:nth-child(2) {
+    flex: 1 1 auto;
+  }
+  .vibes-col:nth-child(2) .vibe-photo-card:nth-child(2) .vibe-photo-stage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 180px;
+    aspect-ratio: auto;
+  }
+
+  .vibes-col:nth-child(3) .vibe-photo-card:nth-child(1) .vibe-photo-stage {
+    height: 195px;
+    aspect-ratio: auto;
+  }
+  .vibes-col:nth-child(3) .vibe-photo-card:nth-child(2) .vibe-photo-stage {
+    height: 185px;
+    aspect-ratio: auto;
+  }
+  .vibes-col:nth-child(3) .vibe-photo-card:nth-child(3) {
+    flex: 1 1 auto;
+  }
+  .vibes-col:nth-child(3) .vibe-photo-card:nth-child(3) .vibe-photo-stage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 165px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 991px) {
+  .vibes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+  .vibes-col {
+    height: auto;
+  }
+  .vibe-photo-card {
+    flex: 0 0 auto;
+  }
+  .vibe-photo-stage {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .vibes-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+
+    /* Ornamen Scrapbook (Selotip, Pin, Paperclip, Doodle) */
+    .tape-strip {
+      position: absolute;
+      width: 68px;
+      height: 22px;
+      background: rgba(235, 224, 198, 0.88);
+      border: 1px solid rgba(160, 140, 105, 0.22);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .tape-top-left {
+      top: -10px;
+      left: -14px;
+      transform: rotate(-32deg);
+    }
+
+    .tape-bottom-right {
+      bottom: -10px;
+      right: -14px;
+      transform: rotate(-32deg);
+    }
+
+    .pin-dot {
+      position: absolute;
+      bottom: -9px;
+      right: 26px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #8B4FD9;
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.25), 0 4px 10px rgba(67, 28, 118, 0.25);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .vibe-paperclip {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%) rotate(8deg);
+      width: 34px;
+      height: 34px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .vibe-heart {
+      position: absolute;
+      top: -18px;
+      left: 14px;
+      width: 26px;
+      height: 26px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .vibe-spark {
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 22px;
+      height: 22px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       7. MODAL GALERI FOTO (SEE MORE)
+       ========================================= */
+    .moment-modal .modal-content {
+      border: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FAFAFC;
+    }
+
+    .moment-modal .modal-header {
+      background: var(--loka-purple);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--loka-pink);
+    }
+
+    .moment-main-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(67, 28, 118, 0.12);
+    }
+
+    .moment-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .moment-thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 0;
+      overflow: hidden;
+      flex: 0 0 84px;
+      height: 64px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .moment-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .moment-thumb-btn.active {
+      border-color: var(--loka-pink);
+      transform: translateY(-2px);
+    }
+
+    .moment-modal {
+  z-index: 1085;
+}
+
+.modal-backdrop {
+  z-index: 1080;
+}
+
+
+    @media (max-width: 991px) {
+      .headliner-slide { flex: 0 0 88%; }
+      .slider-arrow { display: none; }
+      .vibes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .bg-grid-lines { padding: 0 1rem; }
+      .hero-banner-box { height: 260px; }
+      .hero-subtitle { letter-spacing: 0.06em; margin-bottom: 18px; }
+      .about-quote { text-indent: 2rem; }
+      .year-row { padding-left: 0.5rem; }
+      .headliner-desc { margin-left: 0; margin-top: 10px; }
+      .headliner-slide { flex: 0 0 92%; }
+      .headliner-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+      }
+      .card-info { min-height: auto; width: 100%; }
+      .card-footer-row {
+        justify-content: center;
+        padding-left: 0;
+        margin-top: 20px;
+      }
+      .curved-pink-arrow { display: none; }
+      .vibes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 1. TOP MARQUEE BAR -->
+  <div class="top-marquee">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>BEM KM</span><span class="plus">+</span>
+        <span>KSK</span><span class="plus">+</span>
+        <span>PENGEMBANGAN</span><span class="plus">+</span>
+        <span>PKKBN'26</span><span class="plus">+</span>
+        <span>VIP 8.0</span><span class="plus">+</span>
+        <span>BEM KM</span><span class="plus">+</span>
+        <span>KSK</span><span class="plus">+</span>
+        <span>PENGEMBANGAN</span><span class="plus">+</span>
+        <span>PKKBN'26</span><span class="plus">+</span>
+        <span>VIP 8.0</span><span class="plus">+</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>BEM KM</span><span class="plus">+</span>
+        <span>KSK</span><span class="plus">+</span>
+        <span>PENGEMBANGAN</span><span class="plus">+</span>
+        <span>PKKBN'26</span><span class="plus">+</span>
+        <span>VIP 8.0</span><span class="plus">+</span>
+        <span>BEM KM</span><span class="plus">+</span>
+        <span>KSK</span><span class="plus">+</span>
+        <span>PENGEMBANGAN</span><span class="plus">+</span>
+        <span>PKKBN'26</span><span class="plus">+</span>
+        <span>VIP 8.0</span><span class="plus">+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRAPPER UTAMA DENGAN GARIS GRID VERTIKAL -->
+  <div class="page-grid-wrapper">
+    <div class="bg-grid-lines" aria-hidden="true">
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+    </div>
+
+    <!-- 2. HEADER / NAVBAR -->
+    <header class="loka-header">
+      <div class="container-fluid px-4 px-lg-5">
+        <div class="row align-items-center py-3">
+          <div class="col-6 col-lg-3">
+          </div>
+
+          <div class="col-lg-3 d-none d-lg-flex align-items-start gap-2 header-meta">
+            <span class="meta-arrow">↳</span>
+            <div>
+              <strong>March, 09 - ??</strong>
+              <span>00:00 - 23:59</span>
+            </div>
+          </div>
+
+          <div class="col-lg-3 d-none d-lg-flex align-items-start gap-2 header-meta">
+            <span class="meta-arrow">↳</span>
+            <div>
+              <strong>Yogyakarta dan sekitarnya</strong>
+              <span>Sleman, Kota Baru, Solo, Maguwo, dll</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3 text-end">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Offcanvas Menu Drawer -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="lokaNavMenu">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold" style="color: #431C76;">OUR MOMENTS</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="nav flex-column fs-5 fw-semibold gap-2">
+          <li class="nav-item"><a class="nav-link text-dark" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="#about">About Festival</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="#headliner">The Headliner</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="#vibes">Join The Vibes</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. HERO SECTION -->
+    <section id="hero" class="loka-hero">
+      <div class="container text-center position-relative z-2">
+        <h1 class="hero-main-title reveal" data-reveal="zoom">
+          <span class="word-loka">OUR</span>
+          <span class="word-foodfest-wrap">
+            <span class="pink-brush-bg"></span>
+            <span class="word-foodfest">MOMENTS</span>
+          </span>
+        </h1>
+        <p class="hero-subtitle reveal" data-reveal="up" data-delay="120">A LITTLE PLACE TO KEEP OUR MEMORIES</p>
+      </div>
+
+      <div class="hero-banner-box reveal" data-reveal="zoom" data-delay="200">
+        <img src="assets/img/ok.jpeg" alt="Our Moments Banner" class="hero-banner-img">
+        <div class="hero-top-fade"></div>
+        <div class="hero-bottom-torn"></div>
+      </div>
+    </section>
+
+    <!-- 4. FLOATING PILL BADGES -->
+    <section class="badges-strip">
+      <div class="container d-flex justify-content-center flex-wrap gap-2 gap-md-3">
+        <span class="tilt-badge badge-1 reveal" data-reveal="up" data-delay="0">Great <em>Person</em></span>
+        <span class="tilt-badge badge-3 reveal" data-reveal="up" data-delay="90">Good <em>Vibe</em></span>
+        <span class="tilt-badge badge-2 reveal" data-reveal="up" data-delay="180">Perfect <em>Time</em></span>
+        <span class="tilt-badge badge-4 reveal" data-reveal="up" data-delay="270">Beautiful<em>Moment</em></span>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT / SINCE SECTION -->
+    <section id="about" class="loka-about">
+      <div class="container">
+        <div class="row align-items-start gy-4">
+          <div class="col-lg-5">
+            <div class="since-block reveal" data-reveal="left">
+              <div class="since-text">SINCE</div>
+              <div class="year-row">
+                <span class="since-arrow">↳</span>
+                <span class="year-text">9 March 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <p class="about-quote reveal" data-reveal="right" data-delay="120">
+              <span class="quote-dark">
+                “Halo Liaa!
+
+Seneng banget rasanya bisa kenal dan jadi perner kerja selama kurleb 10 bulan ini. Jujur, nggak pernah terbayangkan sebelumnya kalau kita bisa jadi sedekat ini, dan ternyata bisa kenal kamu sejauh ini jadi salah satu hal yang sangat, sangat, sangat menyenangkan buat aku.
+
+Terima kasih yaa udah mau jadi teman yang selalu ada dan selalu support aku kapan pun dan di mana pun. "You should know that you're a great person" (anjayy) mungkin nggak semua orang bisa melihat itu, tapi aku yakin kamu memang gacor dan sekeren itu. Jadi, jangan pernah takut buat terus ngejar apa yang kamu mau dan jadi versi terbaik dari diri kamu, yaa. Percayalah sebagai teman yng baik aku bakal selalu support kamu dalam apa pun yang sedang dan akan kamu lalui.
+
+Anggap aja website ini sebagai pengingat kalau kita punya satu sama lain untuk saling mendukung. Aku harap pertemanan kita bisa terus bertahan dan berlangsung jauh lebih lama lagi. Semoga ke depannya kita masih punya banyak cerita, tawa, dan hal-hal menyenangkan lainnya untuk dikenang bareng.
+
+Once again, thank you for being you, Liaa! xixixixixi ♡"
+
+              </span>
+                          </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 pt-4 reveal" data-reveal="up" data-delay="180">
+
+        </div>
+      </div>
+    </section>
+
+     <!-- JOIN THE VIBES & SCRAPBOOK COLLAGE -->
+    <section id="vibes" class="loka-vibes">
+      <div class="container">
+        <h2 class="vibes-title reveal" data-reveal="zoom">
+          <span class="vibes-top">OUR LITTLE</span>
+          <span class="vibes-bottom">GALLERY</span>
+        </h2>
+
+        <div class="vibes-grid">
+          <!-- Kolom 1 -->
+          <div class="vibes-col">
+            <div class="vibe-photo-card ratio-wide reveal" data-reveal="left" data-delay="0" data-moment="henderson" data-interval="3400" data-start-delay="600">
+              <span class="tape-strip tape-top-left"></span>
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/dooms/4FF09D13-0A3B-4510-9C4F-0537D2D19705.JPG" alt="Live Vibe Moment">
+                <img class="vibe-img-back" src="assets/img/dooms/f3.JPG" alt="">
+              </div>
+              <span class="pin-dot"></span>
+            </div>
+
+            <div class="vibe-photo-card ratio-tall reveal" data-reveal="up" data-delay="140" data-moment="sunset" data-interval="4300" data-start-delay="1500">
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/month/f19.JPG" alt="Outdoor Crowd Vibe">
+                <img class="vibe-img-back" src="assets/img/pkk/f7.JPG" alt="">
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom 2 -->
+          <div class="vibes-col">
+            <div class="vibe-photo-card ratio-tall reveal" data-reveal="up" data-delay="80" data-moment="linda" data-interval="3900" data-start-delay="1100">
+              <svg class="vibe-paperclip" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/last/f2.JPG" alt="Gathering Corner">
+                <img class="vibe-img-back" src="assets/img/sem/f17.JPG" alt="">
+              </div>
+            </div>
+
+            <div class="vibe-photo-card ratio-wide reveal" data-reveal="up" data-delay="220" data-moment="night" data-interval="4600" data-start-delay="2000">
+              <svg class="vibe-spark" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="#F47C3C" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/sem/f14.JPG" alt="Golden Hour Crowd">
+                <img class="vibe-img-back" src="assets/img/bem/f8.JPG" alt="">
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom 3 -->
+          <div class="vibes-col">
+            <div class="vibe-photo-card ratio-wide reveal" data-reveal="right" data-delay="120" data-moment="sunset" data-interval="3700" data-start-delay="1750">
+              <svg class="vibe-heart" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.6 6 4.8 8.3 4.8C9.8 4.8 11.2 5.6 12 6.8C12.8 5.6 14.2 4.8 15.7 4.8C18 4.8 20 6.6 20 9.2C20 14.8 12 20.5 12 20.5Z" stroke="#FF65D2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/last/f5.JPG" alt="Festival Lights">
+                <img class="vibe-img-back" src="assets/img/pkk/f15.JPG" alt="">
+              </div>
+            </div>
+
+            <div class="vibe-photo-card ratio-mid reveal" data-reveal="up" data-delay="240" data-moment="night" data-interval="4100" data-start-delay="2350">
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/vipl/f4.jpeg" alt="Afternoon Hangout">
+                <img class="vibe-img-back" src="assets/img/month/f16.JPG" alt="">
+              </div>
+            </div>
+
+            <div class="vibe-photo-card ratio-mid vibe-fill-card reveal" data-reveal="up" data-delay="320" data-moment="henderson" data-interval="4400" data-start-delay="2700">
+              <div class="vibe-photo-stage">
+                <img class="vibe-img-front" src="assets/img/dooms/f3.JPG" alt="Extra Vibe Moment">
+                <img class="vibe-img-back" src="assets/img/last/f6.JPG" alt="">
+              </div>
+              <span class="tape-strip tape-bottom-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol FULL SCHEDULE di tengah, di luar .vibes-grid -->
+        <div class="text-center mt-5 pt-2 reveal" data-reveal="up" data-delay="120">
+          <button type="button" id="fullScheduleBtn" class="btn-schedule-pill border-0">Wanna See More?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION SETELAH JOIN THE VIBES (HIDDEN AWALNYA, RESET TIAP REFRESH) -->
+    <div id="afterVibesSchedule" class="after-vibes-hidden" aria-hidden="true">
+      <!-- RIBBON MARQUEE MIRING -->
+      <div class="ribbon-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>BEM KM</span><span class="plus">+</span>
+            <span>KSK</span><span class="plus">+</span>
+            <span>PENGEMBANGAN</span><span class="plus">+</span>
+            <span>PKKBN'26</span><span class="plus">+</span>
+            <span>VIP 8.0</span><span class="plus">+</span>
+            <span>BEM KM</span><span class="plus">+</span>
+            <span>KSK</span><span class="plus">+</span>
+            <span>PENGEMBANGAN</span><span class="plus">+</span>
+            <span>PKKBN'26</span><span class="plus">+</span>
+            <span>VIP 8.0</span><span class="plus">+</span>
+          </div>
+          <div class="marquee-group">
+            <span>BEM KM</span><span class="plus">+</span>
+            <span>KSK</span><span class="plus">+</span>
+            <span>PENGEMBANGAN</span><span class="plus">+</span>
+            <span>PKKBN'26</span><span class="plus">+</span>
+            <span>VIP 8.0</span><span class="plus">+</span>
+            <span>BEM KM</span><span class="plus">+</span>
+            <span>KSK</span><span class="plus">+</span>
+            <span>PENGEMBANGAN</span><span class="plus">+</span>
+            <span>PKKBN'26</span><span class="plus">+</span>
+            <span>VIP 8.0</span><span class="plus">+</span>
+          </div>
+        </div>
+      </div>
+
+<!-- 6. THE HEADLINER SLIDER SECTION (HTML + JS SEE MORE SUDAH DISATUKAN, LAYOUT TETAP) -->
+<section id="headliner" class="loka-headliner">
+  <div class="container">
+    <div class="row align-items-end gy-3 mb-4">
+      <div class="col-lg-7">
+        <h2 class="headliner-title reveal" data-reveal="left">
+          <span class="top-word">Our Little</span>
+          <span class="bottom-word">Adventures</span>
+        </h2>
+      </div>
+      <div class="col-lg-5">
+        <p class="headliner-desc mb-0 reveal" data-reveal="right" data-delay="120">
+          "You took the time to memorize me: my fears, my hopes, and dreams
+I just like hangin' out with you, all the time
+All those times that you didn't leave, it's been occurring to me
+I'd like to hang out with you, for my whole life"
+        </p>
+      </div>
+    </div>
+
+    <div class="headliner-slider-wrap">
+      <button type="button" class="slider-arrow slider-prev is-hidden" id="headlinerPrev" aria-label="Slide sebelumnya">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <div class="headliner-track" id="headlinerTrack">
+        <!-- SLIDE 1 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="0">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-spark" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="#F47C3C" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <img src="assets/img/bem/f1.JPEG" alt="The place where it all began." class="card-photo reveal-photo" data-delay="120">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">THE place</span>
+                <span class="text-purple">where it</span>
+                <span class="text-pink">all began</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">Mar - Dec, 2026</span>
+                <button type="button" class="btn-see-more" data-moment="bem">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="100">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-heart" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.6 6 4.8 8.3 4.8C9.8 4.8 11.2 5.6 12 6.8C12.8 5.6 14.2 4.8 15.7 4.8C18 4.8 20 6.6 20 9.2C20 14.8 12 20.5 12 20.5Z" stroke="#F47C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(14 12 12)"/>
+              </svg>
+              <img src="assets/img/pkk/f1.PNG" alt="A thousand moments with incredible people." class="card-photo tilt-right reveal-photo" data-delay="180">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">A thousand</span>
+                <span class="text-purple">moments with</span>
+                <span class="text-pink">incredible people</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">Jun - Aug, 2026</span>
+                <button type="button" class="btn-see-more" data-moment="pkk">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="140">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-spark" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="#F47C3C" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <img src="assets/img/month/f1.PNG" alt="Month full of unforgettable moments." class="card-photo reveal-photo" data-delay="220">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">month full</span>
+                <span class="text-purple">of unforgettable</span>
+                <span class="text-pink">moments</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">Sept - Oct, 2026</span>
+                <button type="button" class="btn-see-more" data-moment="month">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="180">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-heart" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.6 6 4.8 8.3 4.8C9.8 4.8 11.2 5.6 12 6.8C12.8 5.6 14.2 4.8 15.7 4.8C18 4.8 20 6.6 20 9.2C20 14.8 12 20.5 12 20.5Z" stroke="#F47C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(14 12 12)"/>
+              </svg>
+              <img src="assets/img/sem/f1.jpeg" alt="A chaotic semester, a beautiful journey." class="card-photo tilt-right reveal-photo" data-delay="260">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">A chaotic</span>
+                <span class="text-purple">semester, a </span>
+                <span class="text-pink">beautiful journey</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">Sept - Dec, 2026</span>
+                <button type="button" class="btn-see-more" data-moment="sem">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="100">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-heart" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.6 6 4.8 8.3 4.8C9.8 4.8 11.2 5.6 12 6.8C12.8 5.6 14.2 4.8 15.7 4.8C18 4.8 20 6.6 20 9.2C20 14.8 12 20.5 12 20.5Z" stroke="#F47C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(14 12 12)"/>
+              </svg>
+              <img src="assets/img/vipl/f5.JPG" alt="One Last Meet with VIP" class="card-photo tilt-right reveal-photo" data-delay="180">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">one last</span>
+                <span class="text-purple">meet with</span>
+                <span class="text-pink">VIP 8.0</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">21, DEC</span>
+                <button type="button" class="btn-see-more" data-moment="vipl">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="100">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-heart" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.6 6 4.8 8.3 4.8C9.8 4.8 11.2 5.6 12 6.8C12.8 5.6 14.2 4.8 15.7 4.8C18 4.8 20 6.6 20 9.2C20 14.8 12 20.5 12 20.5Z" stroke="#F47C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(14 12 12)"/>
+              </svg>
+              <img src="assets/img/dooms/f1.JPG" alt="It’s doomsday" class="card-photo tilt-right reveal-photo" data-delay="180">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">it's</span>
+                <span class="text-purple">dooms</span>
+                <span class="text-pink">day</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">22, dec</span>
+                <button type="button" class="btn-see-more" data-moment="dooms">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="headliner-slide">
+          <div class="headliner-card reveal" data-reveal="up" data-delay="100">
+            <div class="card-photo-wrap">
+              <svg class="paperclip-svg" viewBox="0 0 36 36" fill="none">
+                <path d="M13 10V23C13 26.866 16.134 30 20 30C23.866 30 27 26.866 27 23V9C27 6.23858 24.7614 4 22 4C19.2386 4 17 6.23858 17 9V21C17 22.6569 18.3431 24 20 24C21.6569 24 23 22.6569 23 21V11" stroke="#431C76" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="doodle-heart" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.6 6 4.8 8.3 4.8C9.8 4.8 11.2 5.6 12 6.8C12.8 5.6 14.2 4.8 15.7 4.8C18 4.8 20 6.6 20 9.2C20 14.8 12 20.5 12 20.5Z" stroke="#F47C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(14 12 12)"/>
+              </svg>
+              <img src="assets/img/last/f2.JPG" alt="Linda Barker Soloist" class="card-photo tilt-right reveal-photo" data-delay="180">
+              <svg class="curved-pink-arrow" viewBox="0 0 64 48" fill="none">
+                <path d="M6 6C12 24 28 34 56 34M56 34L47 27M56 34L47 41" stroke="#FF65D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-info">
+              <h3 class="lined-heading">
+                <span class="text-purple">One Last</span>
+                <span class="text-purple">Memory of</span>
+                <span class="text-pink">2026</span>
+              </h3>
+              <div class="card-footer-row">
+                <span class="card-date-row">22 - 24, Dec</span>
+                <button type="button" class="btn-see-more" data-moment="last">
+                  See More <i class="bi bi-images"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="slider-arrow slider-next" id="headlinerNext" aria-label="Slide berikutnya">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+      <div class="slider-dots" id="headlinerDots" aria-label="Indikator slide"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+  (function () {
+    const GALLERIES = {
+      month: {
+        title: 'Month full of unforgettable moments',
+        date: 'Sept - Oct, 2026',
+        caption: 'This is where we grew closer.',
+        photos: [
+          'assets/img/month/f2.JPEG',
+          'assets/img/month/f3.JPEG',
+          'assets/img/month/f4.JPEG',
+          'assets/img/month/f5.PNG',
+          'assets/img/month/f6.JPG',
+          'assets/img/month/f7.JPG',
+           {
+            type: 'video',
+            src: 'assets/img/month/m1.mp4',
+            fallbackSrc: 'assets/img/month/m1.MOV',
+            poster: 'assets/img/month/m1.MOV'
+          },
+          'assets/img/month/f8.JPG',
+          'assets/img/month/f9.JPG',
+          'assets/img/month/f10.JPG',
+          'assets/img/month/f11.JPG',
+          'assets/img/month/f12.JPG',
+          'assets/img/month/f13.JPG',
+          'assets/img/month/f14.JPG',
+          'assets/img/month/f15.JPG',
+          'assets/img/month/f16.JPG',
+          'assets/img/month/f17.JPG',
+          'assets/img/month/f18.JPG',
+          'assets/img/month/f19.JPG',
+
+
+        ]
+      },
+      last: {
+        title: 'One Last Memory of 2026',
+        date: '22 - 24, Dec',
+        caption: 'What a lovely way to wrap up the year.',
+        photos: [
+          'assets/img/last/f2.JPG',
+           {
+            type: 'video',
+            src: 'assets/img/last/m1.mp4',
+            fallbackSrc: 'assets/img/last/m1.MOV',
+            poster: 'assets/img/last/f1.JPG'
+          },
+          'assets/img/last/f3.JPG',
+          'assets/img/last/f4.JPG',
+          'assets/img/last/f5.JPG',
+          'assets/img/last/f7.JPG',
+          'assets/img/last/f8.JPG',
+                 ]
+      },
+        vipl: {
+        title: 'One Last Meet with VIP',
+        date: '21, Dec',
+        caption: 'From a long journey to a lovely ending.',
+        photos: [
+          'assets/img/vipl/f1.JPG',
+          'assets/img/vipl/f2.JPG',
+          'assets/img/vipl/f3.JPG',
+          'assets/img/vipl/f4.JPEG',
+                   ]
+      },
+         sem: {
+        title: 'A chaotic semester, a beautiful journey',
+        date: 'sept - dec, 2026',
+        caption: 'It was a crazy semester, but having you made it all better.',
+        photos: [
+          'assets/img/sem/f2.JPEG',
+          'assets/img/sem/f3.JPG',
+          'assets/img/sem/f4.JPG',
+          'assets/img/sem/f5.JPG',
+          'assets/img/sem/f6.JPG',
+          'assets/img/sem/f7.JPG',
+          'assets/img/sem/f8.JPG',
+          'assets/img/sem/f9.JPG',
+          'assets/img/sem/f10.JPG',
+          'assets/img/sem/f12.JPG',
+          'assets/img/sem/f13.JPG',
+          'assets/img/sem/f14.JPG',
+          'assets/img/sem/f15.JPG',
+          'assets/img/sem/f16.JPG',
+          'assets/img/sem/f17.JPG',
+          'assets/img/sem/f18.JPG',
+                   ]
+      },
+        dooms: {
+        title: 'It’s doomsday',
+        date: '22, Dec',
+        caption: 'A little escape after all the chaos.',
+        photos: [
+          'assets/img/dooms/f10.JPG',
+          'assets/img/dooms/f2.JPG',
+           {
+            type: 'video',
+            src: 'assets/img/dooms/m1.mp4',
+            fallbackSrc: 'assets/img/dooms/m1.MOV',
+            poster: 'assets/img/dooms/f1.JPG'
+          },
+          'assets/img/dooms/f3.JPG',
+          'assets/img/dooms/f4.JPG',
+          'assets/img/dooms/f5.JPG',
+                    'assets/img/dooms/f6.JPG',
+          'assets/img/dooms/f7.JPG',
+          'assets/img/dooms/f9.JPG',
+                 ]
+      },
+      bem: {
+        title: 'The place where it all began',
+        date: 'Mar - Dec, 2026',
+        caption: 'Thank you for being the best partner I ever known. Love you so much!',
+        photos: [
+          'assets/img/bem/f2.jpeg',
+          'assets/img/bem/f3.jpeg',
+          'assets/img/bem/f4.jpg',
+          'assets/img/bem/f5.jpg',
+          'assets/img/bem/f6.jpg',
+          'assets/img/bem/f7.jpg',
+          'assets/img/bem/f8.jpg',
+          'assets/img/bem/f9.jpg',
+          'assets/img/bem/f10.jpg',
+          'assets/img/bem/f11.jpg',
+          'assets/img/bem/f12.jpg',
+          'assets/img/bem/f13.jpg',
+          'assets/img/bem/f14.jpg',
+          'assets/img/bem/f15.jpg',
+          'assets/img/bem/f16.jpg',
+          'assets/img/bem/f17.jpg',
+          'assets/img/bem/f18.jpg',
+          'assets/img/bem/f19.jpg',
+
+        ]
+      },
+      pkk: {
+        title: 'A thousand moments with incredible people',
+        date: 'Jun - aug, 2026',
+        caption: 'Something big that we accomplished together.',
+        photos: [
+          'assets/img/pkk/f2.jpeg',
+          'assets/img/pkk/f3.jpeg',
+          'assets/img/pkk/f4.jpg',
+          'assets/img/pkk/f5.jpg',
+          'assets/img/pkk/f6.jpg',
+          'assets/img/pkk/f7.jpg',
+          'assets/img/pkk/f8.jpg',
+          'assets/img/pkk/f9.jpg',
+          'assets/img/pkk/f10.jpg',
+          'assets/img/pkk/f11.jpg',
+          'assets/img/pkk/f12.jpg',
+          'assets/img/pkk/f13.jpg',
+          'assets/img/pkk/f14.jpg',
+          'assets/img/pkk/f15.jpg',
+          'assets/img/pkk/f16.jpg',
+          'assets/img/pkk/f17.jpg',
+          'assets/img/pkk/f18.jpg',
+          'assets/img/pkk/f19.jpg',
+          'assets/img/pkk/f20.jpg',
+        ]
+      }
+    };
+
+    function isVideoMedia(item) {
+      if (item && typeof item === 'object') {
+        return item.type === 'video' || /\.(mp4|mov|webm|m4v)$/i.test(item.src || '');
+      }
+      return /\.(mp4|mov|webm|m4v)$/i.test(String(item || ''));
+    }
+
+    function getPrimarySrc(item) {
+      return item && typeof item === 'object' ? item.src : item;
+    }
+
+    function buildMediaElement(item, className, styleText, isThumb) {
+      if (isVideoMedia(item)) {
+        const src = getPrimarySrc(item);
+        const fallbackSrc = item && typeof item === 'object' ? item.fallbackSrc : '';
+        const poster = item && typeof item === 'object' ? item.poster : '';
+
+        if (isThumb) {
+          const wrap = document.createElement('div');
+          wrap.style.cssText = 'position:relative;width:100%;height:100%;background:#180A2A;';
+
+          if (poster) {
+            const img = document.createElement('img');
+            img.src = poster;
+            img.alt = '';
+            img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+            wrap.appendChild(img);
+          } else {
+            const vid = document.createElement('video');
+            vid.src = src;
+            vid.muted = true;
+            vid.preload = 'metadata';
+            vid.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+            wrap.appendChild(vid);
+          }
+
+          const badge = document.createElement('span');
+          badge.textContent = '▶';
+          badge.style.cssText =
+            'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;' +
+            'color:#fff;font-size:1.1rem;background:rgba(0,0,0,.32);pointer-events:none;';
+          wrap.appendChild(badge);
+          return wrap;
+        }
+
+        const video = document.createElement('video');
+        if (className) video.className = className;
+        if (styleText) video.style.cssText = styleText;
+        video.controls = true;
+        video.autoplay = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        if (poster) video.poster = poster;
+
+        const sourceMain = document.createElement('source');
+        sourceMain.src = src;
+        sourceMain.type = /\.mov$/i.test(src) ? 'video/quicktime' : 'video/mp4';
+        video.appendChild(sourceMain);
+
+        if (fallbackSrc) {
+          const sourceFallback = document.createElement('source');
+          sourceFallback.src = fallbackSrc;
+          sourceFallback.type = /\.mov$/i.test(fallbackSrc) ? 'video/quicktime' : 'video/mp4';
+          video.appendChild(sourceFallback);
+        }
+
+        video.play().catch(() => {});
+        return video;
+      }
+
+      const img = document.createElement('img');
+      img.src = getPrimarySrc(item);
+      img.alt = '';
+      if (className) img.className = className;
+      img.style.cssText = isThumb
+        ? 'width:100%;height:100%;object-fit:cover;display:block;'
+        : (styleText || '');
+      return img;
+    }
+
+    function ensureOverlay() {
+      let el = document.getElementById('lokaSeeMoreFallback');
+      if (el) return el;
+
+      el = document.createElement('div');
+      el.id = 'lokaSeeMoreFallback';
+      el.style.cssText =
+        'display:none;position:fixed;inset:0;z-index:99999;background:rgba(24,10,42,.72);' +
+        'align-items:center;justify-content:center;padding:18px;';
+      el.innerHTML =
+        '<div style="width:100%;max-width:720px;background:#FAFAFC;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#431C76;color:#fff;border-bottom:3px solid #FF65D2">' +
+            '<div><div id="fbDate" style="font-size:.72rem;opacity:.85;font-weight:700"></div><h5 id="fbTitle" style="margin:2px 0 0;font-weight:800"></h5></div>' +
+            '<button type="button" id="fbClose" style="width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:1.4rem;cursor:pointer">&times;</button>' +
+          '</div>' +
+          '<div style="padding:18px 20px 22px">' +
+            '<div id="fbMainWrap"></div>' +
+            '<p id="fbCaption" style="margin:12px 0;font-size:.9rem;color:#2A2533"></p>' +
+            '<div id="fbThumbs" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px"></div>' +
+          '</div>' +
+        '</div>';
+
+      el.addEventListener('click', (ev) => {
+        if (ev.target === el || ev.target.id === 'fbClose') {
+          const vid = el.querySelector('video');
+          if (vid) vid.pause();
+          el.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+      document.body.appendChild(el);
+      return el;
+    }
+
+    function openSeeMore(key) {
+      const data = GALLERIES[key];
+      if (!data || !Array.isArray(data.photos) || !data.photos.length) return;
+
+      document.querySelectorAll('.modal-backdrop').forEach((b) => b.remove());
+
+      const modalEl = document.getElementById('momentModal');
+      if (modalEl && window.bootstrap && typeof window.bootstrap.Modal === 'function') {
+        const titleEl = document.getElementById('momentModalTitle');
+        const dateEl = document.getElementById('momentModalDate');
+        const mainImgEl = document.getElementById('momentMainImg');
+        const captionEl = document.getElementById('momentCaption');
+        const thumbsEl = document.getElementById('momentThumbs');
+
+        if (titleEl) titleEl.textContent = data.title;
+        if (dateEl) dateEl.textContent = data.date;
+        if (captionEl) captionEl.textContent = data.caption;
+
+        let stageEl = modalEl.querySelector('#momentMainStage');
+        if (!stageEl && mainImgEl && mainImgEl.parentNode) {
+          stageEl = document.createElement('div');
+          stageEl.id = 'momentMainStage';
+          stageEl.className = 'mb-3';
+          mainImgEl.parentNode.replaceChild(stageEl, mainImgEl);
+        }
+
+        const renderBsMain = (item) => {
+          if (!stageEl) return;
+          stageEl.innerHTML = '';
+          stageEl.appendChild(
+            buildMediaElement(
+              item,
+              'moment-main-img',
+              'width:100%;max-height:420px;object-fit:cover;border-radius:12px;display:block;background:#000;',
+              false
+            )
+          );
+        };
+
+        renderBsMain(data.photos[0]);
+
+        if (thumbsEl) {
+          thumbsEl.innerHTML = '';
+          data.photos.forEach((item, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'moment-thumb-btn' + (i === 0 ? ' active' : '');
+            b.appendChild(buildMediaElement(item, '', '', true));
+            b.addEventListener('click', () => {
+              renderBsMain(item);
+              Array.from(thumbsEl.children).forEach((btn, idx) => btn.classList.toggle('active', idx === i));
+            });
+            thumbsEl.appendChild(b);
+          });
+        }
+
+        modalEl.addEventListener(
+          'hidden.bs.modal',
+          () => {
+            const vid = modalEl.querySelector('video');
+            if (vid) vid.pause();
+          },
+          { once: true }
+        );
+
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        return;
+      }
+
+      const fb = ensureOverlay();
+      fb.querySelector('#fbTitle').textContent = data.title;
+      fb.querySelector('#fbDate').textContent = data.date;
+      fb.querySelector('#fbCaption').textContent = data.caption;
+
+      const fbMainWrap = fb.querySelector('#fbMainWrap');
+      const fbThumbs = fb.querySelector('#fbThumbs');
+
+      const renderFbMain = (item) => {
+        fbMainWrap.innerHTML = '';
+        fbMainWrap.appendChild(
+          buildMediaElement(
+            item,
+            '',
+            'width:100%;max-height:420px;object-fit:cover;border-radius:12px;display:block;background:#000;',
+            false
+          )
+        );
+      };
+
+      renderFbMain(data.photos[0]);
+      fbThumbs.innerHTML = '';
+
+      data.photos.forEach((item, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.cssText =
+          'flex:0 0 84px;height:64px;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid ' +
+          (i === 0 ? '#FF65D2' : 'transparent');
+        b.appendChild(buildMediaElement(item, '', '', true));
+        b.addEventListener('click', () => {
+          renderFbMain(item);
+          Array.from(fbThumbs.children).forEach((btn, idx) => {
+            btn.style.borderColor = idx === i ? '#FF65D2' : 'transparent';
+          });
+        });
+        fbThumbs.appendChild(b);
+      });
+
+      fb.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-see-more, .vibe-photo-card[data-moment]');
+      if (!btn) return;
+      const key = btn.getAttribute('data-moment');
+      if (!GALLERIES[key]) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openSeeMore(key);
+    }, true);
+  })();
+</script>
+
+
+      <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function initScrollReveal() {
+      const items = Array.from(document.querySelectorAll('.reveal, .reveal-photo'));
+      if (!items.length) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const showItem = (el) => {
+        if (el.dataset.revealed) return;
+        el.dataset.revealed = '1';
+        const delay = prefersReduced ? 0 : Number(el.getAttribute('data-delay') || 0);
+        window.setTimeout(() => el.classList.add('is-visible'), delay);
+      };
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        items.forEach(showItem);
+        return;
+      }
+
+      const track = document.getElementById('headlinerTrack');
+      const pageObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            showItem(entry.target);
+            pageObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      const trackObserver = track
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                showItem(entry.target);
+                trackObserver.unobserve(entry.target);
+              });
+            },
+            { root: track, threshold: 0.12 }
+          )
+        : null;
+
+      items.forEach((el) => {
+        if (track && track.contains(el) && trackObserver) {
+          trackObserver.observe(el);
+        } else {
+          pageObserver.observe(el);
+        }
+      });
+
+      const checkVisible = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        items.forEach((el) => {
+          if (el.dataset.revealed) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.96 && rect.bottom > 0) {
+            showItem(el);
+          }
+        });
+      };
+
+      window.addEventListener('scroll', checkVisible, { passive: true });
+      window.addEventListener('resize', checkVisible);
+      window.addEventListener('load', checkVisible);
+      if (track) track.addEventListener('scroll', checkVisible, { passive: true });
+      checkVisible();
+    })();
+
+    (function initFullScheduleToggle() {
+      const btn = document.getElementById('fullScheduleBtn');
+      const panel = document.getElementById('afterVibesSchedule');
+      const headliner = document.getElementById('headliner');
+      if (!btn || !panel) return;
+
+      // Pastikan tiap kali load / refresh selalu tersembunyi (tanpa storage)
+      panel.classList.remove('is-open', 'is-visible');
+      panel.setAttribute('aria-hidden', 'true');
+
+      btn.addEventListener('click', () => {
+        const isAlreadyOpen = panel.classList.contains('is-open');
+
+        if (!isAlreadyOpen) {
+          panel.classList.add('is-open');
+          panel.setAttribute('aria-hidden', 'false');
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              panel.classList.add('is-visible');
+              panel.querySelectorAll('.reveal, .reveal-photo').forEach((el, idx) => {
+                el.dataset.revealed = '1';
+                const delay = Math.min(idx * 65, 360);
+                window.setTimeout(() => el.classList.add('is-visible'), delay);
+              });
+            });
+          });
+
+          window.dispatchEvent(new Event('resize'));
+        }
+
+        const target = headliner || panel;
+        window.setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, isAlreadyOpen ? 0 : 90);
+      });
+    })();
+
+    (function initHeadlinerSlider() {
+      const track = document.getElementById('headlinerTrack');
+      const prevBtn = document.getElementById('headlinerPrev');
+      const nextBtn = document.getElementById('headlinerNext');
+      const dotsWrap = document.getElementById('headlinerDots');
+      if (!track || !prevBtn || !nextBtn || !dotsWrap) return;
+
+      const slides = Array.from(track.children);
+
+      function getStep() {
+        const firstSlide = slides[0];
+        if (!firstSlide) return 360;
+        const gap = parseFloat(getComputedStyle(track).gap) || 24;
+        return firstSlide.getBoundingClientRect().width + gap;
+      }
+
+      function buildDots() {
+        dotsWrap.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+          btn.setAttribute('aria-label', 'Slide ' + (idx + 1));
+          btn.addEventListener('click', () => {
+            track.scrollTo({ left: idx * getStep(), behavior: 'smooth' });
+          });
+          dotsWrap.appendChild(btn);
+        });
+      }
+
+function openGallery(key) {
+  const data = galleries[key];
+  if (!data) return;
+
+  if (titleEl) titleEl.textContent = data.title;
+  if (dateEl) dateEl.textContent = data.date;
+  if (captionEl) captionEl.textContent = data.caption;
+
+  if (thumbsEl) {
+    thumbsEl.innerHTML = '';
+    data.photos.forEach((src, i) => {
+      const thumbBtn = document.createElement('button');
+      thumbBtn.type = 'button';
+      thumbBtn.className = 'moment-thumb-btn' + (i === 0 ? ' active' : '');
+      thumbBtn.innerHTML = '<img src="' + src + '" alt="' + data.title + ' ' + (i + 1) + '">';
+      thumbBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        setActivePhoto(src, i);
+      });
+      thumbsEl.appendChild(thumbBtn);
+    });
+  }
+
+  setActivePhoto(data.photos[0], 0);
+
+  try {
+    if (window.bootstrap && typeof window.bootstrap.Modal === 'function') {
+      const instance = window.bootstrap.Modal.getOrCreateInstance(modalEl);
+      instance.show();
+      return;
+    }
+  } catch (_) {}
+
+  showFallbackModal();
+}
+
+
+      function syncControls() {
+        const maxScroll = track.scrollWidth - track.clientWidth - 4;
+        prevBtn.classList.toggle('is-hidden', track.scrollLeft <= 4);
+        nextBtn.classList.toggle('is-hidden', track.scrollLeft >= maxScroll);
+
+        const step = getStep();
+        const activeIndex = Math.min(
+          slides.length - 1,
+          Math.max(0, Math.round(track.scrollLeft / step))
+        );
+        Array.from(dotsWrap.children).forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIndex);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+
+      track.addEventListener('scroll', syncControls, { passive: true });
+      window.addEventListener('resize', () => {
+        buildDots();
+        syncControls();
+      });
+
+      buildDots();
+      syncControls();
+    })();
+
+    // Foto JOIN THE VIBES otomatis berganti-ganti & tidak pernah kembar antar kartu
+    (function initVibesAutoShuffle() {
+      const cards = Array.from(document.querySelectorAll('.vibe-photo-card'));
+      if (!cards.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+         // Foto JOIN THE VIBES otomatis berganti-ganti & tidak pernah kembar antar kartu
+    (function initVibesAutoShuffle() {
+      const cards = Array.from(document.querySelectorAll('.vibe-photo-card'));
+      if (!cards.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const photoPool = [
+        'assets/img/last/f4.JPG',
+        'assets/img/last/f7.JPG',
+        'assets/img/last/f5.JPG',
+        'assets/img/last/f8.JPG',
+        'assets/img/dooms/f3.JPG',
+          'assets/img/dooms/f4.JPG',
+          'assets/img/dooms/f5.JPG',
+            'assets/img/sem/f7.JPG',
+          'assets/img/sem/f8.JPG',
+          'assets/img/sem/f9.JPG',
+                    'assets/img/month/f4.JPEG',
+          'assets/img/month/f5.PNG',
+          'assets/img/month/f6.JPG',
+                    'assets/img/pkk/f9.jpg',
+          'assets/img/pkk/f10.jpg',
+          'assets/img/pkk/f11.jpg',
+          'assets/img/pkk/f12.jpg',
+              'assets/img/bem/f8.jpg',
+          'assets/img/bem/f9.jpg',
+          'assets/img/bem/f10.jpg',
+          'assets/img/bem/f11.jpg',
+          'assets/img/bem/f12.jpg',
+          'assets/img/bem/f13.jpg',
+      ];
+
+      // Pisahkan video agar tidak masuk ke preload/swap <img>
+      // Disarankan sediakan juga versi m1.mp4 (H.264) agar aman di semua browser
+      const videoPool = [
+        'assets/img/last/m1.mp4',
+        'assets/img/last/m1.MOV'
+      ];
+
+      photoPool.forEach((src) => {
+        const pre = new Image();
+        pre.src = src;
+      });
+
+      const activeMedia = cards.map((card) => {
+        const front = card.querySelector('.vibe-img-front');
+        return front ? front.getAttribute('src') : '';
+      });
+
+      function pickUniquePhoto(cardIndex) {
+        const current = activeMedia[cardIndex];
+        const usedByOthers = new Set(activeMedia.filter((_, idx) => idx !== cardIndex));
+        const candidates = photoPool.filter((src) => src !== current && !usedByOthers.has(src));
+        const list = candidates.length ? candidates : photoPool.filter((src) => src !== current);
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function ensureVideoEl(stage, src) {
+        let vid = stage.querySelector('video.vibe-video-layer');
+        if (!vid) {
+          vid = document.createElement('video');
+          vid.className = 'vibe-video-layer';
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          vid.style.cssText =
+            'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;';
+          stage.appendChild(vid);
+        }
+        vid.src = src;
+        vid.style.display = 'block';
+        vid.play().catch(() => {});
+      }
+
+      function hideVideoEl(stage) {
+        const vid = stage.querySelector('video.vibe-video-layer');
+        if (vid) {
+          vid.pause();
+          vid.style.display = 'none';
+        }
+      }
+
+      function swapCardPhoto(card, cardIndex) {
+        const stage = card.querySelector('.vibe-photo-stage');
+        const front = card.querySelector('.vibe-img-front');
+        const back = card.querySelector('.vibe-img-back');
+        if (!stage || !front || !back || stage.dataset.busy === '1') return;
+
+        // Contoh: kartu pertama (idx 0) sesekali menampilkan video; kartu lain tetap foto
+        const shouldPlayVideo = cardIndex === 0 && videoPool.length > 0 && Math.random() < 0.25;
+        if (shouldPlayVideo) {
+          const vidSrc = videoPool[0];
+          activeMedia[cardIndex] = vidSrc;
+          ensureVideoEl(stage, vidSrc);
+          return;
+        }
+
+        const nextSrc = pickUniquePhoto(cardIndex);
+        if (!nextSrc) return;
+
+        stage.dataset.busy = '1';
+        activeMedia[cardIndex] = nextSrc;
+        back.src = nextSrc;
+
+        requestAnimationFrame(() => {
+          stage.classList.add('is-swapping');
+          window.setTimeout(() => {
+            hideVideoEl(stage);
+            front.src = nextSrc;
+            stage.classList.remove('is-swapping');
+            stage.dataset.busy = '0';
+          }, 880);
+        });
+      }
+
+      cards.forEach((card, idx) => {
+        const interval = Number(card.getAttribute('data-interval') || 3800 + idx * 350);
+        const startDelay = Number(card.getAttribute('data-start-delay') || 700 + idx * 450);
+
+        window.setTimeout(() => {
+          swapCardPhoto(card, idx);
+          window.setInterval(() => {
+            if (!document.hidden) {
+              swapCardPhoto(card, idx);
+            }
+          }, interval);
+        }, startDelay);
+      });
+    })();
+
+
+      photoPool.forEach((src) => {
+        const pre = new Image();
+        pre.src = src;
+      });
+
+      const activePhotos = cards.map((card) => {
+        const front = card.querySelector('.vibe-img-front');
+        return front ? front.getAttribute('src') : '';
+      });
+
+      function pickUniquePhoto(cardIndex) {
+        const current = activePhotos[cardIndex];
+        const usedByOthers = new Set(activePhotos.filter((_, idx) => idx !== cardIndex));
+        const candidates = photoPool.filter((src) => src !== current && !usedByOthers.has(src));
+        const list = candidates.length ? candidates : photoPool.filter((src) => src !== current);
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function swapCardPhoto(card, cardIndex) {
+        const stage = card.querySelector('.vibe-photo-stage');
+        const front = card.querySelector('.vibe-img-front');
+        const back = card.querySelector('.vibe-img-back');
+        if (!stage || !front || !back || stage.dataset.busy === '1') return;
+
+        const nextSrc = pickUniquePhoto(cardIndex);
+        if (!nextSrc) return;
+
+        stage.dataset.busy = '1';
+        activePhotos[cardIndex] = nextSrc;
+        back.src = nextSrc;
+
+        requestAnimationFrame(() => {
+          stage.classList.add('is-swapping');
+          window.setTimeout(() => {
+            front.src = nextSrc;
+            stage.classList.remove('is-swapping');
+            stage.dataset.busy = '0';
+          }, 880);
+        });
+      }
+
+      cards.forEach((card, idx) => {
+        const interval = Number(card.getAttribute('data-interval') || 3800 + idx * 350);
+        const startDelay = Number(card.getAttribute('data-start-delay') || 700 + idx * 450);
+
+        window.setTimeout(() => {
+          swapCardPhoto(card, idx);
+          window.setInterval(() => {
+            if (!document.hidden) {
+              swapCardPhoto(card, idx);
+            }
+          }, interval);
+        }, startDelay);
+      });
+    })();
+
+    (function initSeeMoreModal() {
+      const galleries = {
+        henderson: {
+          title: 'THE HENDERSON BAND',
+          date: 'SAT - JUN, 12',
+          caption: 'Kumpulan foto dari sesi The Henderson Band.',
+          photos: [
+            'assets/img/product/product-1.webp',
+            'assets/img/product/product-1-variant.webp',
+            'assets/img/product/product-details-1.webp'
+          ]
+        },
+        linda: {
+          title: 'LINDA BARKER SOLOIST',
+          date: 'SAT - JUN, 12',
+          caption: 'Kumpulan foto dari sesi Linda Barker Soloist.',
+          photos: [
+            'assets/img/product/product-3.webp',
+            'assets/img/product/product-details-3.webp',
+            'assets/img/product/product-details-8.webp'
+          ]
+        },
+        sunset: {
+          title: 'SUNSET CAFE SESSION',
+          date: 'SUN - JUN, 13',
+          caption: 'Kumpulan foto dari sesi Sunset Cafe Session.',
+          photos: [
+            'assets/img/product/product-8.webp',
+            'assets/img/product/still-life-1.webp',
+            'assets/img/product/still-life-2.webp'
+          ]
+        },
+        night: {
+          title: 'NIGHT MARKET CREW',
+          date: 'SUN - JUN, 13',
+          caption: 'Kumpulan foto dari sesi Night Market Crew.',
+          photos: [
+            'assets/img/product/product-9.webp',
+            'assets/img/product/product-9-variant.webp',
+            'assets/img/product/still-life-3.webp'
+          ]
+        }
+      };
+
+      const modalEl = document.getElementById('momentModal');
+      if (!modalEl) return;
+
+      const titleEl = document.getElementById('momentModalTitle');
+      const dateEl = document.getElementById('momentModalDate');
+      const mainImgEl = document.getElementById('momentMainImg');
+      const captionEl = document.getElementById('momentCaption');
+      const thumbsEl = document.getElementById('momentThumbs');
+
+      let backdropEl = null;
+
+      function getBootstrapModal() {
+        if (window.bootstrap && typeof window.bootstrap.Modal === 'function') {
+          return window.bootstrap.Modal.getOrCreateInstance(modalEl);
+        }
+        return null;
+      }
+
+      function showFallbackModal() {
+        if (!backdropEl) {
+          backdropEl = document.createElement('div');
+          backdropEl.className = 'modal-backdrop fade show';
+          backdropEl.addEventListener('click', hideFallbackModal);
+          document.body.appendChild(backdropEl);
+        }
+        modalEl.classList.add('show');
+        modalEl.style.display = 'block';
+        modalEl.removeAttribute('aria-hidden');
+        document.body.classList.add('modal-open');
+      }
+
+      function hideFallbackModal() {
+        modalEl.classList.remove('show');
+        modalEl.style.display = 'none';
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (backdropEl) {
+          backdropEl.remove();
+          backdropEl = null;
+        }
+      }
+
+      function setActivePhoto(src, index) {
+        if (mainImgEl) mainImgEl.src = src;
+        if (!thumbsEl) return;
+        Array.from(thumbsEl.children).forEach((btn, i) => {
+          btn.classList.toggle('active', i === index);
+        });
+      }
+
+      function openGallery(key) {
+        const data = galleries[key];
+        if (!data) return;
+
+        if (titleEl) titleEl.textContent = data.title;
+        if (dateEl) dateEl.textContent = data.date;
+        if (captionEl) captionEl.textContent = data.caption;
+
+        if (thumbsEl) {
+          thumbsEl.innerHTML = '';
+          data.photos.forEach((src, i) => {
+            const thumbBtn = document.createElement('button');
+            thumbBtn.type = 'button';
+            thumbBtn.className = 'moment-thumb-btn' + (i === 0 ? ' active' : '');
+            thumbBtn.innerHTML = '<img src="' + src + '" alt="' + data.title + ' ' + (i + 1) + '">';
+            thumbBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              setActivePhoto(src, i);
+            });
+            thumbsEl.appendChild(thumbBtn);
+          });
+        }
+
+        setActivePhoto(data.photos[0], 0);
+
+        const bsModal = getBootstrapModal();
+        if (bsModal) {
+          bsModal.show();
+        } else {
+          showFallbackModal();
+        }
+      }
+
+      modalEl.querySelectorAll('[data-bs-dismiss="modal"], .btn-close').forEach((closeBtn) => {
+        closeBtn.addEventListener('click', () => {
+          if (!getBootstrapModal()) hideFallbackModal();
+        });
+      });
+
+      modalEl.addEventListener('click', (ev) => {
+        if (ev.target === modalEl && !getBootstrapModal()) {
+          hideFallbackModal();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.btn-see-more, .vibe-photo-card[data-moment]');
+        if (!trigger) return;
+
+        const key = trigger.getAttribute('data-moment');
+        if (!key || !galleries[key]) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        openGallery(key);
+      });
+    })();
+  </script>
+</body>
+
+
+<!-- 8. GET THE TICKET CTA (HTML + CSS + JS 1 blok, ikut hide di #afterVibesSchedule) -->
+<section id="get-ticket" class="loka-ticket-cta">
+  <style>
+    #afterVibesSchedule:not(.is-open) #get-ticket {
+      display: none;
+    }
+
+    #get-ticket.loka-ticket-cta {
+      position: relative;
+      z-index: 10;
+      padding: 2.5rem 0 0 0;
+      overflow: visible;
+      background: var(--loka-bg, #FAFAFC);
+    }
+
+    #get-ticket .cta-divider-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3.4rem;
+    }
+
+    #get-ticket .cta-divider-wrap::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px dashed rgba(67, 28, 118, 0.25);
+      z-index: 0;
+    }
+
+    #get-ticket .cta-kicker-pill {
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(255, 101, 210, 0.55);
+      color: var(--loka-purple, #431C76);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(67, 28, 118, 0.06);
+    }
+
+    #get-ticket .cta-kicker-pill em {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #5C4E73;
+      margin-left: 2px;
+    }
+
+    #get-ticket .ticket-headline-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.24em;
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      font-size: clamp(2.8rem, 8.8vw, 6.8rem);
+      margin-bottom: 4.8rem;
+      user-select: none;
+    }
+
+    #get-ticket .ticket-word-purple { color: var(--loka-purple, #431C76); }
+    #get-ticket .ticket-word-pink { color: var(--loka-pink, #FF65D2); }
+
+    #get-ticket .ticket-choice-sticker {
+      position: absolute;
+      left: 50%;
+      bottom: -26px;
+      transform: translateX(-50%) rotate(-3deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    #get-ticket .btn-ticket-choice {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.72rem, 1.1vw, 0.86rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 22px rgba(67, 28, 118, 0.18);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #get-ticket .btn-ticket-yes {
+      background: #C8F03A;
+      color: var(--loka-purple, #431C76);
+    }
+
+    #get-ticket .btn-ticket-yes:hover {
+      background: #B6E324;
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    #get-ticket .btn-ticket-no {
+      background: #FFFFFF;
+      color: var(--loka-purple, #431C76);
+      border-color: var(--loka-pink, #FF65D2);
+    }
+
+    #get-ticket .btn-ticket-no:hover {
+      background: #FFF0FA;
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    #get-ticket .torn-purple-edge {
+      position: relative;
+      width: 100%;
+      height: 78px;
+      background: var(--loka-purple, #431C76);
+      margin-top: 1.5rem;
+    }
+
+    #get-ticket .torn-purple-edge::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -24px;
+      height: 28px;
+      background: var(--loka-purple, #431C76);
+      clip-path: polygon(
+        0% 100%, 2% 45%, 5% 75%, 8% 30%, 12% 65%, 16% 25%, 20% 70%, 24% 35%,
+        28% 80%, 33% 20%, 37% 60%, 42% 35%, 47% 75%, 52% 25%, 57% 65%, 62% 30%,
+        67% 70%, 72% 20%, 77% 60%, 82% 35%, 87% 75%, 92% 30%, 96% 65%, 100% 40%, 100% 100%
+      );
+    }
+
+    #get-ticket.reveal,
+    #get-ticket .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #afterVibesSchedule.is-visible #get-ticket.reveal,
+    #afterVibesSchedule.is-visible #get-ticket .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Popup Tiket */
+    .loka-ticket-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(24, 10, 42, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .loka-ticket-modal.is-open {
+      display: flex;
+    }
+
+    .loka-ticket-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: #FAFAFC;
+      border-radius: 22px;
+      padding: 28px 24px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(67, 28, 118, 0.14);
+      animation: lokaTicketPop 0.2s ease-out;
+    }
+
+    @keyframes lokaTicketPop {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .loka-ticket-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(67, 28, 118, 0.08);
+      color: var(--loka-purple, #431C76);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .loka-ticket-close:hover {
+      background: var(--loka-pink, #FF65D2);
+      color: #FFFFFF;
+    }
+
+    .loka-ticket-heading {
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      color: var(--loka-purple, #431C76);
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+    }
+
+    .loka-ticket-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #3A3248;
+      font-size: 0.95rem;
+      margin: 0 0 14px;
+    }
+
+    .loka-ticket-emote {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      margin: 14px 0 18px;
+      user-select: none;
+    }
+
+    .loka-ticket-small-q {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6B5D80;
+      margin: 0 0 10px;
+    }
+
+    .loka-ticket-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .loka-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25D366;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .loka-wa-btn:hover {
+      background: #1EBE5A;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .loka-btn-primary {
+      background: #C8F03A;
+      color: var(--loka-purple, #431C76);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .loka-btn-secondary {
+      background: #FFFFFF;
+      color: var(--loka-purple, #431C76);
+      border: 1.5px solid var(--loka-pink, #FF65D2);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      #get-ticket .ticket-headline-wrap { margin-bottom: 4.3rem; }
+      #get-ticket .ticket-choice-sticker { bottom: -34px; }
+      #get-ticket .btn-ticket-choice { padding: 9px 18px; }
+      #get-ticket .torn-purple-edge { height: 60px; }
+    }
+  </style>
+
+  <div class="container">
+    <div class="cta-divider-wrap reveal" data-reveal="up">
+      <span class="cta-kicker-pill">so <em>WDYT</em></span>
+    </div>
+
+    <div class="text-center">
+      <div class="ticket-headline-wrap reveal" data-reveal="zoom" data-delay="100">
+        <span class="ticket-word-purple">Ready</span>
+        <span class="ticket-word-pink">for more</span>
+        <span class="ticket-word-purple">adventures?</span>
+
+        <div class="ticket-choice-sticker" role="group" aria-label="Konfirmasi tiket">
+          <button type="button" class="btn-ticket-choice btn-ticket-yes" id="ticketBtnYes">YES</button>
+          <button type="button" class="btn-ticket-choice btn-ticket-no" id="ticketBtnNo">NO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="torn-purple-edge" aria-hidden="true"></div>
+
+  <!-- Popup 1: WA (muncul kalau YES, atau kalau NO -> bener ga mau nih -> TIDAK) -->
+  <div id="ticketWaModal" class="loka-ticket-modal" aria-hidden="true">
+    <div class="loka-ticket-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="loka-ticket-close" data-close-ticket-modal aria-label="Tutup">&times;</button>
+      <h5 class="loka-ticket-heading">YAYYY AYO KITA LAKUKAN HAL SERU LAGI!</h5>
+      <p class="loka-ticket-text">
+        Terimaksih yaa! Ayo klik tombol dibawah WIWAK pasti ga tenang sekarang penasaran sama tanggapan kamu tentang ini gimana wkwkwkwk.
+      </p>
+      <div class="loka-ticket-actions">
+        <a id="ticketWaLink"
+           href="https://wa.me/6281234567890?text=Halo%20admin%2C%20aku%20mau%20tanya%20info%20tiket%20festivalnya!"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="loka-wa-btn">
+          KLIKKK
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 2: Eh seriusan kah ini -->
+  <div id="ticketConfirmModal" class="loka-ticket-modal" aria-hidden="true">
+    <div class="loka-ticket-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="loka-ticket-close" data-close-ticket-modal aria-label="Tutup">&times;</button>
+      <h5 class="loka-ticket-heading">eh seriusan kah ini</h5>
+      <div class="loka-ticket-emote" aria-hidden="true">🥺</div>
+      <p class="loka-ticket-small-q">bener ga mau nih</p>
+      <div class="loka-ticket-actions">
+        <button type="button" class="loka-btn-primary" id="confirmWantYes">YA</button>
+        <button type="button" class="loka-btn-secondary" id="confirmWantNo">TIDAK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 3: Ih ga boleh no harus yesss -->
+  <div id="ticketAngryModal" class="loka-ticket-modal" aria-hidden="true">
+    <div class="loka-ticket-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="loka-ticket-close" data-close-ticket-modal aria-label="Tutup">&times;</button>
+      <h5 class="loka-ticket-heading">ih ga boleh no harus yesss</h5>
+      <div class="loka-ticket-emote" aria-hidden="true">😡</div>
+      <div class="loka-ticket-actions">
+        <button type="button" class="loka-btn-primary" id="angryForceYes">Yaudah YES deh</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initGetTicketFlow() {
+      const WA_NUMBER = '6281234567890'; // ganti ke nomor WA admin kamu (format 62...)
+      const WA_TEXT = encodeURIComponent('Halo admin, aku mau pesan / tanya tiket festivalnya!');
+
+      const panel = document.getElementById('afterVibesSchedule');
+      const section = document.getElementById('get-ticket');
+      const scheduleBtn = document.getElementById('fullScheduleBtn');
+      const btnYes = document.getElementById('ticketBtnYes');
+      const btnNo = document.getElementById('ticketBtnNo');
+
+      const waModal = document.getElementById('ticketWaModal');
+      const confirmModal = document.getElementById('ticketConfirmModal');
+      const angryModal = document.getElementById('ticketAngryModal');
+
+      const confirmYes = document.getElementById('confirmWantYes');
+      const confirmNo = document.getElementById('confirmWantNo');
+      const angryForceYes = document.getElementById('angryForceYes');
+      const waLink = document.getElementById('ticketWaLink');
+
+      if (!section) return;
+      if (waLink) waLink.href = 'https://wa.me/628877264072?s=p' + WA_NUMBER + '?text=' + WA_TEXT;
+
+      const syncPanelVisibility = () => {
+        if (!panel) return;
+        const isOpen = panel.classList.contains('is-open') || panel.classList.contains('is-visible');
+        section.style.display = isOpen ? 'block' : 'none';
+      };
+
+      syncPanelVisibility();
+
+      if (scheduleBtn) {
+        scheduleBtn.addEventListener('click', () => {
+          window.setTimeout(() => {
+            section.style.display = 'block';
+            section.querySelectorAll('.reveal').forEach((el) => {
+              el.classList.add('is-visible');
+              el.style.opacity = '1';
+              el.style.transform = 'none';
+            });
+          }, 30);
+        });
+      }
+
+      if (panel) {
+        new MutationObserver(syncPanelVisibility).observe(panel, {
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      }
+
+      const allModals = [waModal, confirmModal, angryModal].filter(Boolean);
+
+      function closeAllModals() {
+        allModals.forEach((m) => {
+          m.classList.remove('is-open');
+          m.setAttribute('aria-hidden', 'true');
+        });
+        document.body.style.overflow = '';
+      }
+
+      function openModal(modal) {
+        closeAllModals();
+        if (!modal) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (btnYes) btnYes.addEventListener('click', () => openModal(waModal));
+      if (btnNo) btnNo.addEventListener('click', () => openModal(confirmModal));
+
+      // Di popup "eh seriusan kah ini":
+      // YA -> "ih ga boleh no harus yesss" + emote marah di tengah
+      // TIDAK -> popup WA
+      if (confirmYes) confirmYes.addEventListener('click', () => openModal(angryModal));
+      if (confirmNo) confirmNo.addEventListener('click', () => openModal(waModal));
+
+      // Dari popup marah, kalau mau lanjut ke WA
+      if (angryForceYes) angryForceYes.addEventListener('click', () => openModal(waModal));
+
+      allModals.forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target.closest('[data-close-ticket-modal]')) {
+            closeAllModals();
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+    })();
+  </script>
+</section>
+
+
+
+
+</html>
