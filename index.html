@@ -1708,11 +1708,11 @@ I'd like to hang out with you, for my whole life"
           'assets/img/month/f5.PNG',
           'assets/img/month/f6.JPG',
           'assets/img/month/f7.JPG',
-           {
+          {
             type: 'video',
             src: 'assets/img/month/m1.mp4',
             fallbackSrc: 'assets/img/month/m1.MOV',
-            poster: 'assets/img/month/m1.MOV'
+            poster: 'assets/img/month/f6.JPG'
           },
           'assets/img/month/f8.JPG',
           'assets/img/month/f9.JPG',
@@ -1725,9 +1725,7 @@ I'd like to hang out with you, for my whole life"
           'assets/img/month/f16.JPG',
           'assets/img/month/f17.JPG',
           'assets/img/month/f18.JPG',
-          'assets/img/month/f19.JPG',
-
-
+          'assets/img/month/f19.JPG'
         ]
       },
       last: {
@@ -1736,20 +1734,20 @@ I'd like to hang out with you, for my whole life"
         caption: 'What a lovely way to wrap up the year.',
         photos: [
           'assets/img/last/f2.JPG',
-           {
+          {
             type: 'video',
             src: 'assets/img/last/m1.mp4',
             fallbackSrc: 'assets/img/last/m1.MOV',
-            poster: 'assets/img/last/f1.JPG'
+            poster: 'assets/img/last/f2.JPG'
           },
           'assets/img/last/f3.JPG',
           'assets/img/last/f4.JPG',
           'assets/img/last/f5.JPG',
           'assets/img/last/f7.JPG',
-          'assets/img/last/f8.JPG',
-                 ]
+          'assets/img/last/f8.JPG'
+        ]
       },
-        vipl: {
+      vipl: {
         title: 'One Last Meet with VIP',
         date: '21, Dec',
         caption: 'From a long journey to a lovely ending.',
@@ -1757,10 +1755,10 @@ I'd like to hang out with you, for my whole life"
           'assets/img/vipl/f1.JPG',
           'assets/img/vipl/f2.JPG',
           'assets/img/vipl/f3.JPG',
-          'assets/img/vipl/f4.JPEG',
-                   ]
+          'assets/img/vipl/f4.JPEG'
+        ]
       },
-         sem: {
+      sem: {
         title: 'A chaotic semester, a beautiful journey',
         date: 'sept - dec, 2026',
         caption: 'It was a crazy semester, but having you made it all better.',
@@ -1780,29 +1778,29 @@ I'd like to hang out with you, for my whole life"
           'assets/img/sem/f15.JPG',
           'assets/img/sem/f16.JPG',
           'assets/img/sem/f17.JPG',
-          'assets/img/sem/f18.JPG',
-                   ]
+          'assets/img/sem/f18.JPG'
+        ]
       },
-        dooms: {
+      dooms: {
         title: 'It’s doomsday',
         date: '22, Dec',
         caption: 'A little escape after all the chaos.',
         photos: [
           'assets/img/dooms/f10.JPG',
           'assets/img/dooms/f2.JPG',
-           {
+          {
             type: 'video',
             src: 'assets/img/dooms/m1.mp4',
             fallbackSrc: 'assets/img/dooms/m1.MOV',
-            poster: 'assets/img/dooms/f1.JPG'
+            poster: 'assets/img/dooms/f10.JPG'
           },
           'assets/img/dooms/f3.JPG',
           'assets/img/dooms/f4.JPG',
           'assets/img/dooms/f5.JPG',
-                    'assets/img/dooms/f6.JPG',
+          'assets/img/dooms/f6.JPG',
           'assets/img/dooms/f7.JPG',
-          'assets/img/dooms/f9.JPG',
-                 ]
+          'assets/img/dooms/f9.JPG'
+        ]
       },
       bem: {
         title: 'The place where it all began',
@@ -1826,8 +1824,7 @@ I'd like to hang out with you, for my whole life"
           'assets/img/bem/f16.JPG',
           'assets/img/bem/f17.JPG',
           'assets/img/bem/f18.JPG',
-          'assets/img/bem/f19.JPG',
-
+          'assets/img/bem/f19.JPG'
         ]
       },
       pkk: {
@@ -1853,7 +1850,7 @@ I'd like to hang out with you, for my whole life"
           'assets/img/pkk/f17.JPG',
           'assets/img/pkk/f18.JPG',
           'assets/img/pkk/f19.JPG',
-          'assets/img/pkk/f20.JPG',
+          'assets/img/pkk/f20.JPG'
         ]
       }
     };
@@ -1869,21 +1866,38 @@ I'd like to hang out with you, for my whole life"
       return item && typeof item === 'object' ? item.src : item;
     }
 
+    function attachSmartImgFallback(img, primarySrc, fallbackSrc) {
+      let retried = false;
+      img.addEventListener('error', () => {
+        if (!retried) {
+          retried = true;
+          const base = fallbackSrc && !/\.(mp4|mov|webm|m4v)$/i.test(fallbackSrc)
+            ? fallbackSrc
+            : primarySrc;
+          const sep = base.includes('?') ? '&' : '?';
+          img.src = base + sep + 'v=' + Date.now();
+        }
+      });
+    }
+
     function buildMediaElement(item, className, styleText, isThumb) {
       if (isVideoMedia(item)) {
         const src = getPrimarySrc(item);
         const fallbackSrc = item && typeof item === 'object' ? item.fallbackSrc : '';
         const poster = item && typeof item === 'object' ? item.poster : '';
+        const validPoster = poster && !/\.(mp4|mov|webm|m4v)$/i.test(poster) ? poster : '';
 
         if (isThumb) {
           const wrap = document.createElement('div');
           wrap.style.cssText = 'position:relative;width:100%;height:100%;background:#180A2A;';
 
-          if (poster) {
+          if (validPoster) {
             const img = document.createElement('img');
-            img.src = poster;
+            img.src = validPoster;
             img.alt = '';
+            img.loading = 'lazy';
             img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+            attachSmartImgFallback(img, validPoster, '');
             wrap.appendChild(img);
           } else {
             const vid = document.createElement('video');
@@ -1911,7 +1925,7 @@ I'd like to hang out with you, for my whole life"
         video.muted = true;
         video.playsInline = true;
         video.preload = 'metadata';
-        if (poster) video.poster = poster;
+        if (validPoster) video.poster = validPoster;
 
         const sourceMain = document.createElement('source');
         sourceMain.src = src;
@@ -1929,13 +1943,16 @@ I'd like to hang out with you, for my whole life"
         return video;
       }
 
+      const src = getPrimarySrc(item);
       const img = document.createElement('img');
-      img.src = getPrimarySrc(item);
+      img.src = src;
       img.alt = '';
+      if (isThumb) img.loading = 'lazy';
       if (className) img.className = className;
       img.style.cssText = isThumb
         ? 'width:100%;height:100%;object-fit:cover;display:block;'
         : (styleText || '');
+      attachSmartImgFallback(img, src, '');
       return img;
     }
 
@@ -2096,6 +2113,7 @@ I'd like to hang out with you, for my whole life"
     }, true);
   })();
 </script>
+
 
 
       <!-- Vendor JS Files -->
@@ -2319,38 +2337,53 @@ function openGallery(key) {
       if (!cards.length) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const photoPool = [
-        'assets/img/last/f4.JPG',
-        'assets/img/last/f7.JPG',
-        'assets/img/last/f5.JPG',
-        'assets/img/last/f8.JPG',
-        'assets/img/dooms/f3.JPG',
-          'assets/img/dooms/f4.JPG',
-          'assets/img/dooms/f5.JPG',
-            'assets/img/sem/f7.JPG',
-          'assets/img/sem/f8.JPG',
-          'assets/img/sem/f9.JPG',
-                    'assets/img/month/f4.JPEG',
-          'assets/img/month/f5.PNG',
-          'assets/img/month/f6.JPG',
-                    'assets/img/pkk/f9.JPG',
-          'assets/img/pkk/f10.JPG',
-          'assets/img/pkk/f11.JPG',
-          'assets/img/pkk/f12.JPG',
-              'assets/img/bem/f8.JPG',
-          'assets/img/bem/f9.JPG',
-          'assets/img/bem/f10.JPG',
-          'assets/img/bem/f11.JPG',
-          'assets/img/bem/f12.JPG',
-          'assets/img/bem/f13.JPG',
-      ];
+    const photoPool = [
+  'assets/img/last/f4.JPG',
+  'assets/img/last/f7.JPG',
+  'assets/img/last/f5.JPG',
+  'assets/img/last/f8.JPG',
+  'assets/img/dooms/f3.JPG',
+  'assets/img/dooms/f4.JPG',
+  'assets/img/dooms/f5.JPG',
+  'assets/img/sem/f7.JPG',
+  'assets/img/sem/f8.JPG',
+  'assets/img/sem/f9.JPG',
+  'assets/img/month/f4.JPEG',
+  'assets/img/month/f5.PNG',
+  'assets/img/month/f6.JPG',
+  'assets/img/pkk/f9.JPG',
+  'assets/img/pkk/f10.JPG',
+  'assets/img/pkk/f11.JPG',
+  'assets/img/pkk/f12.JPG',
+  'assets/img/bem/f8.JPG',
+  'assets/img/bem/f9.JPG',
+  'assets/img/bem/f10.JPG',
+  'assets/img/bem/f11.JPG',
+  'assets/img/bem/f12.JPG',
+  'assets/img/bem/f13.JPG'
+];
+
+const videoPool = [
+  {
+    src: 'assets/img/last/m1.mp4',
+    fallbackSrc: 'assets/img/last/m1.MOV',
+    poster: 'assets/img/last/f4.JPG'
+  },
+  {
+    src: 'assets/img/dooms/m1.mp4',
+    fallbackSrc: 'assets/img/dooms/m1.MOV',
+    poster: 'assets/img/dooms/f3.JPG'
+  },
+  {
+    src: 'assets/img/month/m1.mp4',
+    fallbackSrc: 'assets/img/month/m1.MOV',
+    poster: 'assets/img/month/f6.JPG'
+  }
+];
 
       // Pisahkan video agar tidak masuk ke preload/swap <img>
       // Disarankan sediakan juga versi m1.mp4 (H.264) agar aman di semua browser
-      const videoPool = [
-        'assets/img/last/m1.mp4',
-        'assets/img/last/m1.MOV'
-      ];
+
 
       photoPool.forEach((src) => {
         const pre = new Image();
